@@ -31,3 +31,17 @@
 
 ## 📁 Project Structure
 
+```
+QuizMaster-Pro/
+├─ index.html
+├─ style.css
+├─ app.js
+├─ assets/
+│ └─ logo.png
+├─ data/
+│ └─ questions.js
+├─ utils/
+│ ├─ shuffle.js
+│ └─ timer.js
+└─ README.md
+```
