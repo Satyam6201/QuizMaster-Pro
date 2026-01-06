@@ -1,0 +1,197 @@
+/* ================= ROOT VARIABLES ================= */
+:root {
+  --primary: #ff7a18;
+  --secondary: #ffb347;
+  --dark: #1e1e2f;
+  --light: #ffffff;
+  --glass: rgba(255, 255, 255, 0.15);
+  --blur: blur(18px);
+  --success: #2ecc71;
+  --error: #e74c3c;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff7a18, #ffb347);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: bgMove 6s infinite alternate;
+}
+
+@keyframes bgMove {
+  from { background-position: left; }
+  to { background-position: right; }
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  width: 100%;
+  max-width: 620px;
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= SCREENS ================= */
+.screen {
+  display: none;
+  text-align: center;
+  animation: slideUp 0.6s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HEADINGS ================= */
+h1, h2 {
+  color: var(--light);
+  margin-bottom: 1rem;
+}
+
+p {
+  color: #f1f1f1;
+}
+
+/* ================= SELECT & BUTTON ================= */
+select,
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 14px;
+  border: none;
+  font-size: 1rem;
+}
+
+/* ================= BUTTON (3D EFFECT) ================= */
+button {
+  background: linear-gradient(145deg, var(--primary), var(--secondary));
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #c85a14;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #c85a14;
+}
+
+/* ================= ANSWERS ================= */
+.answers button {
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  margin: 10px 0;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.answers button:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* ================= CORRECT / WRONG ================= */
+.correct {
+  background: var(--success) !important;
+  color: white;
+  box-shadow: 0 0 20px var(--success);
+}
+
+.wrong {
+  background: var(--error) !important;
+  color: white;
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* ================= QUIZ HEADER ================= */
+.quiz-header {
+  margin-bottom: 1.2rem;
+}
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/* ================= TIMER ================= */
+#timer {
+  font-weight: bold;
+}
+
+.timer-warning {
+  animation: pulse 1s infinite;
+  color: #ff4d4d;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ================= PROGRESS BAR ================= */
+.progress-bar {
+  height: 10px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7a18, #ffb347);
+  transition: width 0.5s ease;
+}
+
+/* ================= RESULT SCREEN ================= */
+#result-screen h1 {
+  font-size: 2rem;
+}
+
+#message {
+  margin: 10px 0;
+  font-weight: bold;
+}

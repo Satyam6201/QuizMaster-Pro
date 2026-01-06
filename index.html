@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="start-screen">
+    <h1>QuizMaster Pro 🧠</h1>
+    <p>Select category & difficulty</p>
+
+    <select id="category">
+      <option value="all">All</option>
+      <option value="JavaScript">JavaScript</option>
+      <option value="HTML">HTML</option>
+      <option value="CSS">CSS</option>
+    </select>
+
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <button id="start-btn">Start Quiz</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="quiz-screen">
+    <div class="quiz-header">
+      <h2 id="question-text"></h2>
+
+      <div class="quiz-info">
+        <p>⏱ <span id="timer">15</span>s</p>
+        <p>Score: <span id="score">0</span></p>
+      </div>
+    </div>
+
+    <div id="answers" class="answers"></div>
+
+    <button id="skip-btn">Skip</button>
+
+    <div class="progress-bar">
+      <div id="progress"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="result-screen">
+    <h1>Results 📊</h1>
+    <p>Your Score: <span id="final-score"></span></p>
+    <p id="message"></p>
+    <button id="restart-btn">Restart</button>
+  </div>
+
+</div>
+
+<script src="data/questions.js"></script>
+<script src="utils/shuffle.js"></script>
+<script src="utils/timer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
