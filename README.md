@@ -1,7 +1,5 @@
 # QuizMaster Pro 🧠
 
-![QuizMaster Pro Logo](assets/logo.png)
-
 **An interactive, interview-ready frontend quiz app with 3D UI, dynamic timer, and multiple categories.**
 
 ---
